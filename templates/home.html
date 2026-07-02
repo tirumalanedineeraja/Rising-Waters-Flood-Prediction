@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Rising Waters Flood Prediction{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5 py-4 animation-slide-up">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <h1 class="display-3 text-white mb-3">Forecasting Flood Hazards with <span class="text-cyan">Machine Learning</span></h1>
+        <p class="lead text-light mb-4 opacity-75">
+            Rising Waters uses state-of-the-art ensemble modeling to assess meteorological and atmospheric configurations, giving city officials, agricultural groups, and citizens actionable risk probability assessments.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="{{ url_for('predict') }}" class="btn btn-cyan btn-lg">
+                <i class="fa-solid fa-gauge-high me-2"></i> Run Risk Prediction
+            </a>
+            <a href="{{ url_for('about') }}" class="btn btn-outline-cyan btn-lg">
+                <i class="fa-solid fa-circle-info me-2"></i> How It Works
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-6 text-center">
+        <!-- Dashboard Illustration Container -->
+        <div class="card card-glass border-cyan p-4 shadow-lg">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="badge bg-danger px-3 py-2"><i class="fa-solid fa-satellite-dish me-2"></i> LIVE ENGINE</span>
+                    <span class="text-muted"><i class="fa-solid fa-clock me-1"></i> Real-time Evaluation</span>
+                </div>
+                <div class="py-4">
+                    <i class="fa-solid fa-house-laptop text-cyan fa-6x mb-3 animation-pulse"></i>
+                    <h3 class="text-white mt-3">Ensemble Model Suite</h3>
+                    <p class="text-muted">Decision Tree | Random Forest | KNN | XGBoost</p>
+                </div>
+                <div class="row g-2 mt-2">
+                    <div class="col-4">
+                        <div class="p-2 border border-secondary rounded bg-dark-opacity">
+                            <span class="d-block text-cyan fw-bold">95%+</span>
+                            <small class="text-muted">Target Acc</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 border border-secondary rounded bg-dark-opacity">
+                            <span class="d-block text-cyan fw-bold">7+</span>
+                            <small class="text-muted">Features</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 border border-secondary rounded bg-dark-opacity">
+                            <span class="d-block text-cyan fw-bold">&lt; 50ms</span>
+                            <small class="text-muted">Latency</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Key Features Grid -->
+<div class="row g-4 mb-5 animation-fade-in" style="animation-delay: 0.2s;">
+    <div class="col-12 text-center mb-2">
+        <h2 class="text-white h1">Monitored Meteorological Vectors</h2>
+        <p class="text-muted">Our model assesses a range of environmental parameters to forecast potential flooding.</p>
+    </div>
+    
+    <!-- Annual/Seasonal Rainfall -->
+    <div class="col-md-4">
+        <div class="card card-glass h-100 p-3">
+            <div class="card-body">
+                <div class="text-cyan mb-3">
+                    <i class="fa-solid fa-cloud-showers-heavy fa-3x"></i>
+                </div>
+                <h4 class="text-white">Rainfall Volume</h4>
+                <p class="text-muted">Evaluates both cumulative Annual and Seasonal precipitation markers, tracking deviations from standard baseline thresholds.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Humidity & Temp -->
+    <div class="col-md-4">
+        <div class="card card-glass h-100 p-3">
+            <div class="card-body">
+                <div class="text-cyan mb-3">
+                    <i class="fa-solid fa-temperature-half fa-3x"></i>
+                </div>
+                <h4 class="text-white">Atmospheric State</h4>
+                <p class="text-muted">Combines relative humidity ratios, surface temperature readings, and cloud occlusion factors to map saturation levels.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pressure & Wind -->
+    <div class="col-md-4">
+        <div class="card card-glass h-100 p-3">
+            <div class="card-body">
+                <div class="text-cyan mb-3">
+                    <i class="fa-solid fa-wind fa-3x"></i>
+                </div>
+                <h4 class="text-white">Wind & Pressure</h4>
+                <p class="text-muted">Barometric pressure drops indicate approaching low-pressure storms, coupled with wind speed data to map intensity.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Banner -->
+<div class="row animation-fade-in" style="animation-delay: 0.3s;">
+    <div class="col-12">
+        <div class="card card-glass border-cyan p-4 bg-gradient-indigo text-center">
+            <div class="card-body">
+                <h2 class="text-white mb-3">Assess Your Region's Risk Level Today</h2>
+                <p class="text-white-50 max-width-600 mx-auto mb-4">
+                    Input local weather, atmospheric pressure, and rainfall measurements to get instant machine learning model predictions.
+                </p>
+                <a href="{{ url_for('predict') }}" class="btn btn-cyan btn-lg px-5">
+                    <i class="fa-solid fa-bolt me-2"></i> Predict Flood Now
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

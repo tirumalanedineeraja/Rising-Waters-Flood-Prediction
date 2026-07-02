@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Safe: Low Flood Risk | Rising Waters{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animation-slide-up">
+    <div class="col-lg-8">
+        
+        <!-- Risk Alert Banner (Green Theme) -->
+        <div class="result-banner result-banner-noflood text-center mb-4">
+            <div class="text-safe mb-3">
+                <i class="fa-solid fa-circle-check fa-4x"></i>
+            </div>
+            <h1 class="text-white">NO FLOOD RISK DETECTED</h1>
+            <p class="lead text-white-50">Meteorological variables indicate safe conditions with very low flood likelihood.</p>
+            <div class="d-flex justify-content-center gap-4 mt-3">
+                <div>
+                    <span class="d-block display-5 fw-bold text-safe">{{ results['flood_chance'] }}</span>
+                    <small class="text-white-50">Flood Probability</small>
+                </div>
+                <div class="vr bg-light opacity-25"></div>
+                <div>
+                    <span class="d-block display-5 fw-bold text-muted">{{ results['risk_level'] }}</span>
+                    <small class="text-white-50">Risk Severity</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Card -->
+        <div class="card card-glass mb-4">
+            <div class="card-header bg-dark-opacity border-bottom-glass py-3">
+                <h4 class="text-white mb-0"><i class="fa-solid fa-shield-halved text-safe me-2"></i> Safety Recommendations</h4>
+            </div>
+            <div class="card-body">
+                <p class="fs-5 text-light leading-relaxed">
+                    {{ results['recommended_action'] }}
+                </p>
+                <div class="mt-4 p-3 border border-success rounded bg-success-opacity">
+                    <h5 class="text-safe"><i class="fa-solid fa-heart-pulse me-2"></i> General Best Practices:</h5>
+                    <ul class="text-light mb-0">
+                        <li>Regularly check local weather advisories.</li>
+                        <li>Keep street gutters and storm sewers free of leaf clutter.</li>
+                        <li>Verify home insurance parameters for water damage.</li>
+                        <li>Inspect basement sump pumps if appropriate.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Parameters Summary -->
+        <div class="card card-glass mb-4">
+            <div class="card-header bg-dark-opacity border-bottom-glass py-3">
+                <h5 class="text-white mb-0"><i class="fa-solid fa-list-check text-cyan me-2"></i> Your Input Parameters</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    {% for key, val in inputs.items() %}
+                    <div class="col-6 col-md-4">
+                        <div class="p-2 border border-secondary rounded text-center">
+                            <small class="text-muted d-block">{{ key }}</small>
+                            <span class="text-white fw-bold">{{ val }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{{ url_for('predict') }}" class="btn btn-outline-cyan px-4 py-2 me-2">
+                <i class="fa-solid fa-rotate-left me-2"></i> Predict Again
+            </a>
+            <a href="{{ url_for('home') }}" class="btn btn-cyan px-4 py-2">
+                <i class="fa-solid fa-house me-2"></i> Return Home
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

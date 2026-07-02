@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# Local Logs & Outputs
+app.log
+dataset/flood_data.csv
+
+# Keep directory structure but ignore content if necessary
+# (We want to preserve the folder structure for GitHub)
+!dataset/.gitkeep
+!models/.gitkeep
+!static/images/.gitkeep
+!screenshots/.gitkeep
+!notebooks/.gitkeep
+!reports/diagrams/.gitkeep
